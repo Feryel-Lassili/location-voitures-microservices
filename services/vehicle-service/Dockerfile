@@ -22,6 +22,7 @@ WORKDIR /srv/services/vehicle-service
 # Dépendances d'abord (couche en cache tant que package-lock.json ne change pas).
 # Toutes les dépendances : prisma (migrations) et tsx (consommateur) sont des devDependencies.
 COPY package.json package-lock.json ./
+COPY prisma ./prisma
 RUN npm ci --no-audit --no-fund
 
 COPY --from=docs openapi/vehicle-service.yaml /srv/docs/openapi/vehicle-service.yaml
